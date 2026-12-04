@@ -1,0 +1,57 @@
+{
+  "id": "lastfm-scrobbler",
+  "name": "Last.fm Scrobbler",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "Sends one Aurral user's plays to their Last.fm account. Failed sends are queued and retried hourly.",
+  "uses": [
+    "ws.audioscrobbler.com",
+    "Plays of the Aurral user you name",
+    "Your Last.fm API key and session"
+  ],
+  "settings": [
+    {
+      "key": "aurralUser",
+      "label": "Aurral username to scrobble",
+      "type": "text",
+      "required": true,
+      "help": "Only plays by this Aurral user are sent. Other users are ignored."
+    },
+    {
+      "key": "apiKey",
+      "label": "Last.fm API key",
+      "type": "text",
+      "required": true
+    },
+    {
+      "key": "apiSecret",
+      "label": "Last.fm API shared secret",
+      "type": "password",
+      "required": true
+    },
+    {
+      "key": "sessionKey",
+      "label": "Last.fm session key",
+      "type": "password",
+      "help": "Leave empty to create one with the username and password below, then clear them."
+    },
+    {
+      "key": "lastfmUsername",
+      "label": "Last.fm username (one-time)",
+      "type": "text"
+    },
+    {
+      "key": "lastfmPassword",
+      "label": "Last.fm password (one-time)",
+      "type": "password",
+      "help": "Used once by Test to get a session key. Clear it after Test says connected."
+    }
+  ],
+  "test": true,
+  "events": [
+    "track.played"
+  ],
+  "schedule": "1h",
+  "apiAccess": false,
+  "repository": "https://github.com/Axel-Repos/aurral-lastfm-scrobbler"
+}
